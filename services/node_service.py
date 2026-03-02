@@ -3,9 +3,14 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, Optional, Type
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from braindrive_runtime.nodes import (
     ApprovalGateNode,
@@ -17,6 +22,7 @@ from braindrive_runtime.nodes import (
     OllamaModelNode,
     OpenRouterModelNode,
     RuntimeBootstrapNode,
+    SessionStateNode,
     SkillWorkflowNode,
 )
 from braindrive_runtime.nodes.base import NodeContext, ProtocolNode
@@ -53,6 +59,7 @@ NODE_MAP: Dict[str, Type[ProtocolNode]] = {
     "model_ollama": OllamaModelNode,
     "chat_general": ChatGeneralNode,
     "audit_log": AuditLogNode,
+    "session_state": SessionStateNode,
 }
 
 
